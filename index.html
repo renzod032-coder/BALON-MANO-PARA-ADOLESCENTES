@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A192F">
+  <title>Balonmano Pro — Guía interactiva</title>
+  
+  <!-- Manifest Web App Embebido via Data URI -->
+  <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Balonmano%20Pro%22,%22short_name%22:%22BMPro%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%230A192F%22,%22theme_color%22:%22%230A192F%22,%22icons%22:[{%22src%22:%22data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%2364FFDA'><circle cx='256' cy='256' r='240' stroke='%230A192F' stroke-width='16'/><path d='M256 80c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176S353.2 80 256 80z' fill='none' stroke='%2364FFDA' stroke-width='32'/></svg>%22,%22sizes%22:%22512x512%22,%22type%22:%22image/svg+xml%22}]}">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* VARIABLES Y CONFIGURACIÓN BASE */
+    :root {
+      --bg-main: #0A192F;
+      --bg-card: rgba(23, 42, 69, 0.7);
+      --accent: #64FFDA;
+      --text-muted: #8892B0;
+      --text-light: #CCD6F6;
+      --text-white: #FFFFFF;
+      --error: #FF6B6B;
+      --success: #4E9F3D;
+      --font-title: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      font-family: var(--font-body);
+      color: var(--text-light);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ACCESIBILIDAD: REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-in-element { transition: none !important; opacity: 1 !important; transform: none !important; }
+      .card:hover { transform: none !important; }
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ENFOQUE EDITORIAL / HEADINGS */
+    h1, h2, h3 {
+      font-family: var(--font-title);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* MICROANIMACIÓN ENTRADA */
+    .fade-in-element {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in-element.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1. HERO SECTION */
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .btn-start {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 1rem 2rem;
+      font-family: var(--font-title);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-width: 44px;
+      min-height: 44px;
+      transition: background 0.3s ease, transform 0.1s ease;
+    }
+    .btn-start:hover {
+      background: rgba(100, 255, 218, 0.1);
+    }
+    .btn-start:active {
+      transform: scale(0.98);
+    }
+
+    /* SECCIONES CONFIGURACIÓN DE ESPACIADO */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #112240;
+    }
+    .section-title {
+      font-size: 2rem;
+      color: var(--text-white);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background-color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    /* 2. DINÁMICA DE JUEGO (EL OBJETIVO) */
+    .grid-dinamica {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .grid-dinamica { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .dinamica-texto {
+      font-size: 1.1rem;
+    }
+    .dinamica-texto p {
+      margin-bottom: 1.5rem;
+    }
+    .dinamica-icono {
+      display: flex;
+      justify-content: center;
+    }
+    .dinamica-icono svg {
+      width: 150px;
+      height: 150px;
+      stroke: var(--accent);
+    }
+
+    /* 3. REGLAS FUNDAMENTALES (LA REGLA DE LOS 3) */
+    .grid-reglas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(100, 255, 218, 0.1);
+      border-radius: 4px;
+      padding: 2rem;
+      backdrop-filter: blur(5px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(100, 255, 218, 0.05);
+      border-color: var(--accent);
+    }
+    .card-num {
+      font-family: var(--font-title);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .card h3 {
+      color: var(--text-white);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    /* 4. ANATOMÍA DE LA CANCHA Y JUGADORES */
+    .cancha-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .cancha-svg {
+      display: block;
+      width: 100%;
+      min-width: 700px;
+      height: auto;
+      background: #112240;
+      border: 2px solid var(--text-muted);
+      border-radius: 4px;
+    }
+    .cancha-line { stroke: var(--text-light); stroke-width: 3; fill: none; }
+    .cancha-prohibida { fill: rgba(255, 107, 107, 0.12); stroke: var(--error); stroke-width: 2; stroke-dasharray: 4; }
+    .cancha-label { font-family: var(--font-body); font-size: 11px; fill: var(--text-light); font-weight: 600; text-anchor: middle; }
+    
+    /* Estilos de los Jugadores */
+    .player-node { fill: var(--accent); stroke: var(--bg-main); stroke-width: 2; }
+    .player-gk { fill: #FFB74D; stroke: var(--bg-main); stroke-width: 2; }
+    .player-text { font-family: var(--font-title); font-size: 11px; font-weight: 900; fill: var(--bg-main); text-anchor: middle; }
+    .player-legend-text { font-family: var(--font-body); font-size: 11px; fill: var(--text-white); }
+
+    /* 5. EL RETO TÁCTICO (QUIZ) */
+    .quiz-container {
+      background: var(--bg-card);
+      border: 1px solid rgba(100, 255, 218, 0.1);
+      border-radius: 4px;
+      padding: 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .quiz-question {
+      font-size: 1.3rem;
+      color: var(--text-white);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .option-btn {
+      background: rgba(17, 34, 64, 0.8);
+      border: 1px solid #233554;
+      border-radius: 4px;
+      color: var(--text-light);
+      padding: 1rem;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not([disabled]) {
+      border-color: var(--accent);
+      background: rgba(100, 255, 218, 0.05);
+    }
+    .option-btn:active:not([disabled]) {
+      transform: scale(0.99);
+    }
+    .option-btn.correct {
+      background-color: rgba(78, 159, 61, 0.2) !important;
+      border-color: var(--success) !important;
+      color: var(--text-white);
+    }
+    .option-btn.incorrect {
+      background-color: rgba(255, 107, 107, 0.2) !important;
+      border-color: var(--error) !important;
+      color: var(--text-white);
+    }
+    .quiz-feedback {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 4px;
+      display: none;
+      font-weight: 600;
+      aria-live: polite;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.success { background: rgba(78, 159, 61, 0.1); color: #81C784; border-left: 4px solid var(--success); }
+    .quiz-feedback.error { background: rgba(255, 107, 107, 0.1); color: #FF8A80; border-left: 4px solid var(--error); }
+
+    /* 6. BANNER PWA TOAST */
+    .pwa-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #112240;
+      border: 2px solid var(--accent);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      z-index: 1000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      width: calc(100% - 2rem);
+      max-width: 450px;
+    }
+    .pwa-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .pwa-text {
+      font-size: 0.9rem;
+      color: var(--text-white);
+      flex-grow: 1;
+    }
+    .pwa-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn-pwa-action {
+      background: var(--accent);
+      border: none;
+      color: var(--bg-main);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      border-radius: 2px;
+      min-height: 44px;
+    }
+    .btn-pwa-close {
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-muted);
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      border-radius: 2px;
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <div class="container">
+      <section class="hero">
+        <h1>DOMINA EL <br><span>BALONMANO</span></h1>
+        <p>Entra en el juego con una guía táctica rápida diseñada para aplastar la teoría en 5 minutos.</p>
+        <button class="btn-start" onclick="document.getElementById('dinamica').scrollIntoView();" aria-label="Comenzar la guía de balonmano">Empezar el análisis</button>
+      </section>
+    </div>
+
+    <!-- 2. DINÁMICA DE JUEGO -->
+    <div class="container">
+      <section id="dinamica" class="fade-in-element">
+        <h2 class="section-title">Dinámica de Juego</h2>
+        <div class="grid-dinamica">
+          <div class="dinamica-texto">
+            <p>El balonmano es pura velocidad y precisión táctica. Dos equipos frente a frente cuyo objetivo principal es mandar el balón al fondo de la red contraria usando únicamente las manos.</p>
+            <p>Gana el conjunto que logre anotar más goles al término del tiempo reglamentario. Aquí no hay empates estáticos, la intensidad es absoluta de principio a fin.</p>
+          </div>
+          <div class="dinamica-icono" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke-width="4">
+              <path d="M20,90 L20,20 L80,20 L80,90" />
+              <circle cx="50" cy="55" r="14" />
+              <path d="M40,45 Q50,55 60,45" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. REGLAS FUNDAMENTALES -->
+    <div class="container">
+      <section id="reglas" class="fade-in-element">
+        <h2 class="section-title">Reglas Fundamentales</h2>
+        <div class="grid-reglas">
+          <article class="card">
+            <div class="card-num">3</div>
+            <h3>Pasos Máximos</h3>
+            <p>Puedes dar hasta tres pasos portando el balón sin botarlo en el suelo. Más que eso implicará falta por pasos.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">3"</div>
+            <h3>Segundos de Posesión</h3>
+            <p>El tiempo corre. Tienes un límite de tres segundos para retener el balón estático antes de pasarlo, botarlo o tirar.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">7</div>
+            <h3>Jugadores</h3>
+            <p>Cada escuadra cuenta con siete atletas en cancha (seis de campo más el guardameta) buscando la superioridad.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">6m</div>
+            <h3>Zona Prohibida</h3>
+            <p>El área del portero es sagrada. Ningún atacante o defensor de campo puede pisar el suelo dentro de esta línea.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. ANATOMÍA DE LA CANCHA Y JUGADORES -->
+    <div class="container">
+      <section id="cancha" class="fade-in-element">
+        <h2 class="section-title">Anatomía de la Cancha y Posiciones</h2>
+        <div class="cancha-container">
+          <svg class="cancha-svg" viewBox="0 0 800 440" aria-label="Diagrama técnico táctico de media cancha de balonmano con las posiciones de los 7 jugadores">
+            <!-- Fondo Media Cancha -->
+            <rect x="0" y="0" width="800" height="400" fill="#112240" />
+            
+            <!-- Líneas de banda y fondo -->
+            <path d="M 0,0 L 800,0 L 800,400 L 0,400 Z" stroke="#8892B0" stroke-width="4" fill="none" />
+            <line x1="400" y1="0" x2="400" y2="400" stroke="#8892B0" stroke-width="4" />
+            
+            <!-- Portería (Lado izquierdo) -->
+            <rect x="-12" y="160" width="12" height="80" fill="none" stroke="#64FFDA" stroke-width="4" />
+            
+            <!-- Área de 6 metros (Prohibida) -->
+            <path d="M 0,60 A 140,140 0 0,1 140,200 A 140,140 0 0,1 0,340 L 0,60" class="cancha-prohibida" />
+            <text x="75" y="275" class="cancha-label" style="fill: var(--error);">ÁREA DE 6m</text>
+            
+            <!-- Línea de Golpe Franco (9 metros) -->
+            <path d="M 0,10 A 190,190 0 0,1 190,200 A 190,190 0 0,1 0,390" stroke="#64FFDA" stroke-width="3" stroke-dasharray="8,8" fill="none" />
+            <text x="220" y="325" class="cancha-label" fill="#64FFDA">LÍNEA DE 9m</text>
+            
+            <!-- Línea de Penalti (7 metros) -->
+            <line x1="160" y1="190" x2="160" y2="210" stroke="#CCD6F6" stroke-width="4" />
+            <text x="160" y="180" class="cancha-label">7m</text>
+            
+            <!-- Línea central -->
+            <text x="415" y="25" class="cancha-label" style="text-anchor: start;">LÍNEA CENTRAL</text>
+            
+            <!-- DISTRIBUCIÓN DE LOS 7 JUGADORES (Nodos Tácticos) -->
+            <!-- 1. Guardameta (Portero) -->
+            <circle cx="50" cy="200" r="14" class="player-gk" />
+            <text x="50" y="204" class="player-text">PO</text>
+            
+            <!-- 2. Extremo Izquierdo -->
+            <circle cx="210" cy="50" r="14" class="player-node" />
+            <text x="210" y="54" class="player-text">EI</text>
+            
+            <!-- 3. Lateral Izquierdo -->
+            <circle cx="270" cy="110" r="14" class="player-node" />
+            <text x="270" y="114" class="player-text">LI</text>
+            
+            <!-- 4. Central -->
+            <circle cx="320" cy="200" r="14" class="player-node" />
+            <text x="320" y="204" class="player-text">CE</text>
+            
+            <!-- 5. Pivote -->
+            <circle cx="175" cy="230" r="14" class="player-node" />
+            <text x="175" y="234" class="player-text">PI</text>
+            
+            <!-- 6. Lateral Derecho -->
+            <circle cx="270" cy="290" r="14" class="player-node" />
+            <text x="270" y="294" class="player-text">LD</text>
+            
+            <!-- 7. Extremo Derecho -->
+            <circle cx="210" cy="350" r="14" class="player-node" />
+            <text x="210" y="354" class="player-text">ED</text>
+            
+            <!-- LEYENDA DEL DIAGRAMA -->
+            <g transform="translate(480, 80)">
+              <!-- Fondo Leyenda -->
+              <rect x="0" y="0" width="280" height="240" fill="rgba(23, 42, 69, 0.9)" stroke="#233554" stroke-width="2" rx="4" />
+              <text x="20" y="30" font-family="var(--font-title)" font-size="12px" font-weight="700" fill="var(--accent)">SISTEMA TÁCTICO (7 JUGADORES)</text>
+              
+              <!-- Ítems Leyenda -->
+              <circle cx="30" cy="65" r="8" class="player-gk" /><text x="50" y="69" class="player-legend-text"><tspan font-weight="bold">PO:</tspan> Portero / Guardameta</text>
+              <circle cx="30" cy="95" r="8" class="player-node" /><text x="50" y="99" class="player-legend-text"><tspan font-weight="bold">EI / ED:</tspan> Extremos (Izquierdo / Derecho)</text>
+              <circle cx="30" cy="125" r="8" class="player-node" /><text x="50" y="129" class="player-legend-text"><tspan font-weight="bold">LI / LD:</tspan> Laterales (Izquierdo / Derecho)</text>
+              <circle cx="30" cy="155" r="8" class="player-node" /><text x="50" y="159" class="player-legend-text"><tspan font-weight="bold">CE:</tspan> Central (Organizador de juego)</text>
+              <circle cx="30" cy="185" r="8" class="player-node" /><text x="50" y="189" class="player-legend-text"><tspan font-weight="bold">PI:</tspan> Pivote (Ataca entre la defensa)</text>
+              
+              <path d="M 15,215 L 45,215" stroke="var(--error)" stroke-width="2" stroke-dasharray="3" /><text x="55" y="219" class="player-legend-text" fill="var(--error)">Línea de 6m (Área excluida)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. EL RETO TÁCTICO (QUIZ) -->
+    <div class="container">
+      <section id="reto" class="fade-in-element">
+        <h2 class="section-title">El Reto Táctico</h2>
+        <div class="quiz-container">
+          <div class="quiz-question" id="quiz-question">¿De dónde viene el balonmano moderno de 7 jugadores que conocemos hoy?[cite: 1]</div>
+          <div class="quiz-options" id="quiz-options">
+            <button class="option-btn" data-correct="true">A) Antes eran 11 jugadores por bando, derivado directamente del fútbol.[cite: 1]</button>
+            <button class="option-btn" data-correct="false">B) Se inventó copiando exactamente las reglas del baloncesto.[cite: 1]</button>
+            <button class="option-btn" data-correct="false">C) Se definió con 7 jugadores desde los Juegos Olímpicos antiguos.[cite: 1]</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER ACTUALIZADO CON LOS CRÉDITOS SOLICITADOS -->
+    <footer class="app-footer" style="text-align: center; padding: 2rem; border-top: 1px solid #233554; margin-top: 3rem; color: #8892B0; font-size: 0.9rem;">
+      <p>Diseño Instruccional y Desarrollo: <strong>RENZO GABRIEL DIAZ SOTO</strong></p>[cite: 2]
+      <p>Herramienta interactiva desarrollada bajo lineamientos DUA y estándares de accesibilidad WCAG.</p>[cite: 2]
+    </footer>
+  </main>
+
+  <!-- 6. BANNER PWA TOAST SUGERENCIA -->
+  <div class="pwa-toast" id="pwa-toast" role="alert" aria-live="assertive">
+    <div class="pwa-text">Instala Balonmano Pro en tu dispositivo para acceso offline instantáneo.</div>
+    <div class="pwa-buttons">
+      <button class="btn-pwa-action" id="btn-pwa-install">Instalar</button>
+      <button class="btn-pwa-close" id="btn-pwa-close" aria-label="Cerrar aviso">X</button>
+    </div>
+  </div>
+
+  <script>
+    /* INTERSECTION OBSERVER PARA ANIMACIONES DE ENTRADA */
+    document.addEventListener("DOMContentLoaded", () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in-element").forEach(element => {
+        observer.observe(element);
+      });
+    });
+
+    /* CONTROL DEL RETO TÁCTICO (QUIZ) */
+    const optionsContainer = document.getElementById("quiz-options");
+    const feedbackBox = document.getElementById("quiz-feedback");
+
+    optionsContainer.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("option-btn")) return;
+
+      const selectedBtn = e.target;
+      const isCorrect = selectedBtn.getAttribute("data-correct") === "true";
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+      buttons.forEach(btn => btn.setAttribute("disabled", "true"));
+
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        feedbackBox.textContent = "¡Excelente! El balonmano moderno redujo sus jugadores de 11 a 7 para llevar la acción a espacios cerrados, ganando dinamismo.";
+        feedbackBox.className = "quiz-feedback show success";
+      } else {
+        selectedBtn.classList.add("incorrect");
+        feedbackBox.textContent = "Incorrecto. Recuerda que originalmente se jugaba en campos abiertos de fútbol con 11 jugadores por bando antes de evolucionar a la versión de 7 de pista.";
+        feedbackBox.className = "quiz-feedback show error";
+        
+        buttons.forEach(btn => {
+          if(btn.getAttribute("data-correct") === "true") {
+            btn.classList.add("correct");
+          }
+        });
+      }
+    });
+
+    /* SERVICE WORKER REGISTER VIA BLOB URL (INLINE) */
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'balonmano-pro-v2';
+        const ASSETS = [window.location.href];
+
+        self.addEventListener('install', (e) => {
+          e.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+          );
+        });
+
+        self.addEventListener('fetch', (e) => {
+          e.respondWith(
+            caches.match(e.request).then((response) => response || fetch(e.request))
+          );
+        });
+      `;
+      
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const workerUrl = URL.createObjectURL(blob);
+      
+      navigator.serviceWorker.register(workerUrl)
+        .then(() => console.log('Service Worker inline registrado con éxito.'))
+        .catch((err) => console.log('Error al registrar Service Worker:', err));
+    }
+
+    /* CONTROL DE BANNER PWA (TOAST DE INSTALACIÓN) */
+    let deferredPrompt;
+    const toast = document.getElementById("pwa-toast");
+    const installBtn = document.getElementById("btn-pwa-install");
+    const closeBtn = document.getElementById("btn-pwa-close");
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setTimeout(() => {
+        toast.classList.add("show");
+      }, 3000);
+    });
+
+    installBtn.addEventListener('click', () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('El usuario aceptó la instalación.');
+          }
+          toast.classList.remove("show");
+          deferredPrompt = null;
+        });
+      }
+    });
+
+    closeBtn.addEventListener('click', () => {
+      toast.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
